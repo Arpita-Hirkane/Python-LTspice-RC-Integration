@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "python": "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\inspi\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "ltspice_exe": [
+    "C:\\Users\\inspi/AppData/Local/Programs/ADI/LTspice/LTspice.exe"
+  ],
+  "retcode": 0,
+  "okSim": 1,
+  "failSim": 0,
+  "raw_path": "C:\\BLDC_Python_Automation\\rc_integration_test\\output\\RC_Step_Lowpass_Clean.raw",
+  "log_path": "C:\\BLDC_Python_Automation\\rc_integration_test\\output\\RC_Step_Lowpass_Clean.log",
+  "net_path": "C:\\BLDC_Python_Automation\\rc_integration_test\\output\\RC_Step_Lowpass_Clean.net",
+  "plot_path": "C:\\BLDC_Python_Automation\\rc_integration_test\\output\\rc_step_response.png",
+  "csv_path": "C:\\BLDC_Python_Automation\\rc_integration_test\\output\\waveform_time_vout.csv",
+  "point_count": 1050,
+  "t_end_s": 0.005,
+  "netlist_passed": true,
+  "netlist_issues": [],
+  "log_passed": true,
+  "comparisons": [
+    {
+      "time_s": 0.001,
+      "expected_v": 0.6321205588285577,
+      "measured_v": 0.6321200375701262,
+      "error_v": -5.212584314184809e-07,
+      "tolerance_v": 0.02,
+      "passed": true
+    },
+    {
+      "time_s": 0.005,
+      "expected_v": 0.9932620530009145,
+      "measured_v": 0.9932621121406555,
+      "error_v": 5.913974099325259e-08,
+      "tolerance_v": 0.02,
+      "passed": true
+    }
+  ]
+}

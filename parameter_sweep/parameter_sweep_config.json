@@ -1,0 +1,59 @@
+{
+  "description": "RC Low-Pass Parameter Sweep & Sensitivity Analysis Configuration (single RC schematic only)",
+  "schematic_path": "../circuits/RC_Step_Lowpass_Clean.asc",
+  "output_root": "results",
+  "mode": "all",
+  "max_simulations": 25,
+  "parallel_sims": 1,
+  "timeout_s": 120,
+  "components": {
+    "resistor": {
+      "name": "R1",
+      "baseline": "1k",
+      "unit": "Ohm",
+      "parameters": {}
+    },
+    "capacitor": {
+      "name": "C1",
+      "baseline": "1u",
+      "unit": "F",
+      "parameters": {}
+    },
+    "source": {
+      "name": "V1",
+      "step_voltage_v": 1.0,
+      "step_start_s": 0.0,
+      "parameters": {}
+    }
+  },
+  "sweeps": {
+    "resistor": {
+      "description": "Sweep R1 while holding C1 constant at baseline (1u)",
+      "values": ["220", "470", "1k", "2.2k", "4.7k"]
+    },
+    "capacitor": {
+      "description": "Sweep C1 while holding R1 constant at baseline (1k)",
+      "values": ["220n", "470n", "1u", "2.2u", "4.7u"]
+    },
+    "combined": {
+      "description": "Cartesian product of R1 and C1 values (3 x 3 = 9 simulations)",
+      "resistor_values": ["470", "1k", "2.2k"],
+      "capacitor_values": ["470n", "1u", "2.2u"]
+    }
+  },
+  "simulation": {
+    "preserve_tran_directive": true,
+    "tran_directive_override": null,
+    "expected_components": ["V1", "R1", "C1"],
+    "expected_nodes": ["in", "out"]
+  },
+  "analysis": {
+    "rise_low_fraction": 0.1,
+    "rise_high_fraction": 0.9,
+    "settling_tolerance_fraction": 0.02,
+    "reference_time_s": 0.001,
+    "final_time_s": 0.005,
+    "save_waveform_csvs": true,
+    "save_waveform_pngs": true
+  }
+}
